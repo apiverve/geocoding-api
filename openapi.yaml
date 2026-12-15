@@ -1,0 +1,118 @@
+openapi: 3.0.4
+info:
+  title: Geocoding
+  description: >-
+    Geocoding is a forward geocoding API that turns a city, town or postcode
+    anywhere in the world into latitude and longitude. Get the country, region,
+    time zone, a match confidence score and ranked alternates for ambiguous
+    names like Springfield, narrowed by country and state. Paid plans add the
+    population, county, nearest postcode and up to 20 results.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/geocoding:
+    get:
+      summary: Geocoding
+      description: >-
+        Coordinates and place details for a city, town, village or postal code
+        anywhere in the world, with ranked alternates for ambiguous names
+      operationId: geocoding
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+          required: true
+          description: >-
+            A place name, optionally followed by a region or country after a
+            comma (Springfield, IL or Paris, France), or a postal code (SW1A
+            1AA, 10115). Names in other languages match too (München)
+          example: Springfield
+        - name: country
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Limit results to one country: two-letter ISO code (US, GB, DE) or
+            English country name
+          example: US
+        - name: state
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Limit results to a state, province or region, by code (IL, ENG) or
+            name (Illinois, Bavaria); a county or district name also matches
+          example: IL
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: >-
+            Maximum results including the best match (1-20); free plans get up
+            to 3
+          example: 5
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  query: Springfield
+                  name: Springfield
+                  matchLevel: place
+                  confidence: 1
+                  latitude: 39.8017
+                  longitude: -89.6437
+                  placeType: city
+                  countryCode: US
+                  country: United States
+                  state: Illinois
+                  stateCode: IL
+                  county: Sangamon County
+                  postcode: '62705'
+                  population: 114394
+                  timezone: America/Chicago
+                  matches: 1
+                  alternates: []
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
