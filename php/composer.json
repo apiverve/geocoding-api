@@ -1,7 +1,7 @@
 {
     "name": "apiverve/geocoding",
     "description": "Geocoding is a forward geocoding API that turns a city, town or postcode anywhere in the world into latitude and longitude. Get the country, region, time zone, a match confidence score and ranked alternates for ambiguous names like Springfield, narrowed by country and state. Paid plans add the population, county, nearest postcode and up to 20 results.",
-    "version": "1.2.8",
+    "version": "1.2.9",
     "type": "library",
     "license": "MIT",
     "authors": [
